@@ -5,7 +5,7 @@ import axios from "axios"
 export const editPostThunk = createAsyncThunk("postsSlice/editPostThunk", async ({postId, postData}, { rejectWithValue }) => {
     try {
         console.log("http://localhost:3000/editPost/"+ postId)
-        const myResult = await axios.put("http://localhost:3000/editPost/"+ postId, postData)
+        const myResult = await axios.put("https://postapp-server-xiz6.onrender.com/editPost/"+ postId, postData)
         return (myResult.data)
     }
     catch (error) {
@@ -15,7 +15,7 @@ export const editPostThunk = createAsyncThunk("postsSlice/editPostThunk", async 
 
 export const loadPostThunk = createAsyncThunk("postsSlice/loadPostThunk", async (postId, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:3000/loadPost/"+ postId)
+        const myResult = await axios.get("https://postapp-server-xiz6.onrender.com/loadPost/"+ postId)
         return (myResult.data)
     }
     catch (error) {
@@ -26,7 +26,7 @@ export const loadPostThunk = createAsyncThunk("postsSlice/loadPostThunk", async 
 
 export const postByUserThunk = createAsyncThunk("postsSlice/postByUserThunk", async (email, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:3000/getPosts/"+ email)
+        const myResult = await axios.get("https://postapp-server-xiz6.onrender.com/getPosts/"+ email)
         return (myResult.data)
     }
     catch (error) {
@@ -38,7 +38,7 @@ export const postByUserThunk = createAsyncThunk("postsSlice/postByUserThunk", as
 
 export const deletePostThunk = createAsyncThunk("postsSlice/deletePostThunk", async (postId, { rejectWithValue }) => {
     try {
-        const myResult = await axios.delete("http://localhost:3000/deletePost/"+ postId)
+        const myResult = await axios.delete("https://postapp-server-xiz6.onrender.com/deletePost/"+ postId)
         return (myResult.data)
     }
     catch (error) {
@@ -48,7 +48,7 @@ export const deletePostThunk = createAsyncThunk("postsSlice/deletePostThunk", as
 
 export const likePostThunk = createAsyncThunk("postsSlice/likePostThunk", async ({postId, email}, { rejectWithValue }) => {
     try {
-        const myResult = await axios.put("http://localhost:3000/likePost/"+ postId, {likes: email})
+        const myResult = await axios.put("https://postapp-server-xiz6.onrender.com/likePost/"+ postId, {likes: email})
         return (myResult.data)
     }
     catch (error) {
@@ -58,7 +58,7 @@ export const likePostThunk = createAsyncThunk("postsSlice/likePostThunk", async 
 
 export const sharePostThunk = createAsyncThunk("postsSlice/sharePostThunk", async (postData, { rejectWithValue }) => {
     try {
-        const myResult = await axios.post("http://localhost:3000/addPost", postData)
+        const myResult = await axios.post("https://postapp-server-xiz6.onrender.com/addPost", postData)
         return (myResult.data)
     }
     catch (error) {
@@ -68,7 +68,7 @@ export const sharePostThunk = createAsyncThunk("postsSlice/sharePostThunk", asyn
 
 export const getPostsThunk = createAsyncThunk("postsSlice/getPostsThunk", async (_, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:3000/allPosts")
+        const myResult = await axios.get("https://postapp-server-xiz6.onrender.com/allPosts")
         return (myResult.data)
     }
     catch (error) {
@@ -78,7 +78,7 @@ export const getPostsThunk = createAsyncThunk("postsSlice/getPostsThunk", async 
 
 export const getActiveUsersThunk = createAsyncThunk("postsSlice/getActiveUsersThunk", async (_, { rejectWithValue }) => {
     try {
-        const myResult = await axios.get("http://localhost:3000/activeUsers")
+        const myResult = await axios.get("https://postapp-server-xiz6.onrender.com/activeUsers")
         return (myResult.data)
 
     }
